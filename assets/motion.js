@@ -1,0 +1,15 @@
+(()=>{const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const body=document.body;body.classList.add('motion-ready');
+const progress=document.createElement('div');progress.className='motion-progress';progress.innerHTML='<span></span>';document.body.append(progress);
+const wipe=document.createElement('div');wipe.className='page-wipe';document.body.append(wipe);
+const orb=document.createElement('div');orb.className='motion-orb';document.body.append(orb);
+const bar=progress.firstElementChild;let raf=false;
+const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?scrollY/max:0)+')';document.querySelector('.top')?.classList.toggle('is-scrolled',scrollY>18);raf=false};
+addEventListener('scroll',()=>{if(!raf){raf=true;requestAnimationFrame(update)}},{passive:true});update();
+const reveals=[...document.querySelectorAll('.tile,.statement,.empty,.support,.auth>div,.content>h2,.content>.eyebrow')];reveals.forEach((el,i)=>{el.classList.add('reveal');el.style.setProperty('--reveal-delay',(i%4)*85+'ms')});
+if(!reduce&&'IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});reveals.forEach(el=>io.observe(el))}else reveals.forEach(el=>el.classList.add('is-visible'));
+const path=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')===path)a.setAttribute('aria-current','page')});
+document.querySelectorAll('a[href]').forEach(a=>{const href=a.getAttribute('href');if(!href||href.startsWith('#')||href.startsWith('mailto:')||href.startsWith('tel:')||a.target==='_blank'||a.origin!==location.origin)return;a.addEventListener('click',e=>{if(reduce||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();wipe.classList.add('is-active');setTimeout(()=>location.href=a.href,420)})});
+if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){body.classList.add('motion-cursor');let x=innerWidth/2,y=innerHeight/2,tx=x,ty=y;addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});const move=()=>{x+=(tx-x)*.12;y+=(ty-y)*.12;orb.style.left=x+'px';orb.style.top=y+'px';requestAnimationFrame(move)};requestAnimationFrame(move);
+document.querySelectorAll('.tile').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-py*2.2)+'deg) rotateY('+(px*2.8)+'deg) translateY(-7px)'});card.addEventListener('pointerleave',()=>card.style.removeProperty('transform'))})}
+addEventListener('pageshow',()=>wipe.classList.remove('is-active'));
+})();
