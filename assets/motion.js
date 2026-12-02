@@ -24,7 +24,7 @@ import { ScrollTrigger } from "https://cdn.jsdelivr.net/npm/gsap@3.14.2/ScrollTr
    let t=0;const draw=()=>{if(!document.hidden){material.uniforms.time.value=t*.012;material.uniforms.pointer.value.lerp(pointer,.035);orb.rotation.y+=.0025;orb.rotation.x+=.001;renderer.render(scene,camera);}t++;requestAnimationFrame(draw);};draw();
   }).catch(()=>{});
  }
- gsap.utils.toArray(".tile,.product,.statement,.support,.auth>div,.content>section:not(.catalog-grid)").forEach((el,i)=>{if(!reduced)gsap.fromTo(el,{y:48,opacity:0,rotateX:2},{y:0,opacity:1,rotateX:0,duration:1,ease:"power3.out",delay:(i%3)*.07,scrollTrigger:{trigger:el,start:"top 88%",once:true}})});
+ gsap.utils.toArray(".tile,.product,.statement,.support,.auth>div,.content>section:not(.catalog-grid)").forEach((el,i)=>{if(!reduced)gsap.fromTo(el,{y:48,opacity:0,rotateX:2},{y:0,opacity:1,rotateX:0,duration:1,ease:"power3.out",delay:(i%3)*.07,scrollTrigger:{trigger:el,start:"top 88%",toggleActions:"play none none reverse"}})});
  gsap.to(".motion-progress span",{scaleX:1,ease:"none",scrollTrigger:{trigger:document.documentElement,start:"top top",end:"bottom bottom",scrub:.15}});
  if(!reduced&&fine)document.querySelectorAll(".tile").forEach(card=>{card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to(card,{rotateY:x*7,rotateX:-y*6,y:-6,transformPerspective:1000,duration:.45});});card.addEventListener("pointerleave",()=>gsap.to(card,{rotateX:0,rotateY:0,y:0,duration:.8,ease:"elastic.out(1,.55)"}));});
  const page=location.pathname.split("/").pop()||"index.html";document.querySelectorAll("nav a").forEach(a=>{if(a.getAttribute("href")===page)a.setAttribute("aria-current","page")});
