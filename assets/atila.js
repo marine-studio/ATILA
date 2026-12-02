@@ -67,7 +67,7 @@
     const cover=await upload(d.get('cover'),'public-media','covers');
     const preview=await upload(d.get('preview'),'public-media','previews');
     const download=await upload(d.get('download'),'private-downloads','products');
-    const row={type:d.get('type'),title:d.get('title'),slug,description:d.get('description'),genre:d.get('genre')||null,price_cents:Math.round(Number(d.get('price'))*100),currency:'eur',status:d.get('status'),cover_path:cover,preview_path:preview,download_path:download,bpm:d.get('bpm')?Number(d.get('bpm')):null,musical_key:d.get('musical_key')||null,engine:d.get('engine')||null,game_status:d.get('game_status')||null,license:d.get('license')||null,sort_order:0};
+    const row={type:d.get('type'),catalog_section:d.get('catalog_section')||null,title:d.get('title'),slug,description:d.get('description'),genre:d.get('genre')||null,price_cents:Math.round(Number(d.get('price'))*100),currency:'eur',status:d.get('status'),cover_path:cover,preview_path:preview,download_path:download,bpm:d.get('bpm')?Number(d.get('bpm')):null,musical_key:d.get('musical_key')||null,engine:d.get('engine')||null,game_status:d.get('game_status')||null,license:d.get('license')||null,sort_order:0};
     const {error}=await sb.from('products').insert(row);if(error)throw error;
     msg('Produit enregistré.');form.reset();
    }catch(err){msg(err.message||'Échec de l’enregistrement.');}finally{b.disabled=false;}
